@@ -1,0 +1,29 @@
+name: "FRC Rule Watch"
+description: "Fails CI when code or content uses a dated US rule constant after it stopped being valid: 401(k) and SIMPLE limits, standard deduction, gift exclusion, Social Security wage base and earnings test, FHA and conforming loan limits, FHA MIP, VA funding fee. Warns before 1 January for every amount that is about to be replaced."
+author: "FinanceRateCalc"
+branding:
+  icon: "calendar"
+  color: "yellow"
+inputs:
+  path:
+    description: "Directory to scan"
+    default: "."
+  fail-on:
+    description: "stale (default) | expiring (also fail when a current value expires within warn-days) | never"
+    default: "stale"
+  warn-days:
+    description: "Warn this many days before a current value expires"
+    default: "75"
+  exclude:
+    description: "Comma-separated glob patterns to skip, relative to path"
+    default: ""
+  constants:
+    description: "Constants table: a file path, a URL, or the word live (reads today's table from financeratecalc.com at each run and falls back to the shipped one). Default: the table shipped with this version, so nothing outside your runner can change the result."
+    default: ""
+runs:
+  using: "composite"
+  steps:
+    - shell: bash
+      run: |
+        C="${{ inputs.constants }}"; [ -z "$C" ] && C="${{ github.action_path }}/constants.json"
+        python3 "${{ github.action_path }}/rulecheck.py" --path "${{ inputs.path }}" --fail-on "${{ inputs.fail-on }}" --warn-days "${{ inputs.warn-days }}" --exclude "${{ inputs.exclude }}" --constants "$C"

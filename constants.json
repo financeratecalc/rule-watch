@@ -1,0 +1,510 @@
+{
+ "version": "0.2.0",
+ "generated": "2026-12-04",
+ "source_of_record": "https://financeratecalc.com/rules/index.json",
+ "note": "Dated US rule constants: mortgage (FHA, conforming, MIP, VA) and, from version 0.2.0, the retirement, tax and Social Security amounts that stop being current on 2027-01-01. 'superseded' values are stale today; 'current' values carry the date after which they become stale and the value that replaces them. Machine-readable by FinanceRateCalc from the public sources named; not an official file of any agency; CC BY 4.0.",
+ "constants": [
+  {
+   "value": 524225,
+   "kind": "usd",
+   "meaning": "2025 FHA one-unit floor",
+   "valid_to": "2025-12-31",
+   "replaced_by": "$541,287 (2026, HUD ML 2025-23)",
+   "rule": "frc:rule:fha-forward-loan-limits-2026",
+   "keywords": [
+    "fha",
+    "loan limit",
+    "floor",
+    "low-cost",
+    "max loan",
+    "maximum loan",
+    "lending limit",
+    "loan amount",
+    "hecm",
+    "county limit"
+   ],
+   "source": "https://www.hud.gov/news/hud-no-25-145",
+   "replacement_values": [
+    541287
+   ]
+  },
+  {
+   "value": 498257,
+   "kind": "usd",
+   "meaning": "2024 FHA one-unit floor",
+   "valid_to": "2024-12-31",
+   "replaced_by": "$541,287 (2026, HUD ML 2025-23)",
+   "rule": "frc:rule:fha-forward-loan-limits-2026",
+   "keywords": [
+    "fha",
+    "loan limit",
+    "floor",
+    "low-cost",
+    "max loan",
+    "maximum loan",
+    "lending limit",
+    "loan amount",
+    "hecm",
+    "county limit"
+   ],
+   "source": "https://www.hud.gov/news/hud-no-25-145",
+   "replacement_values": [
+    541287
+   ]
+  },
+  {
+   "value": 472030,
+   "kind": "usd",
+   "meaning": "2023 FHA one-unit floor",
+   "valid_to": "2023-12-31",
+   "replaced_by": "$541,287 (2026, HUD ML 2025-23)",
+   "rule": "frc:rule:fha-forward-loan-limits-2026",
+   "keywords": [
+    "fha",
+    "loan limit",
+    "floor",
+    "max loan",
+    "maximum loan",
+    "lending limit",
+    "loan amount",
+    "hecm",
+    "county limit"
+   ],
+   "source": "https://www.hud.gov/news/hud-no-25-145",
+   "replacement_values": [
+    541287
+   ]
+  },
+  {
+   "value": 1209750,
+   "kind": "usd",
+   "meaning": "2025 FHA / conforming one-unit ceiling",
+   "valid_to": "2025-12-31",
+   "replaced_by": "$1,249,125 (2026)",
+   "rule": "frc:rule:fha-forward-loan-limits-2026",
+   "keywords": [
+    "fha",
+    "conforming",
+    "ceiling",
+    "high-cost",
+    "loan limit",
+    "jumbo",
+    "max loan",
+    "maximum loan",
+    "lending limit",
+    "loan amount",
+    "hecm",
+    "county limit"
+   ],
+   "source": "https://www.hud.gov/news/hud-no-25-145",
+   "replacement_values": [
+    1249125
+   ]
+  },
+  {
+   "value": 1149825,
+   "kind": "usd",
+   "meaning": "2024 FHA / conforming one-unit ceiling",
+   "valid_to": "2024-12-31",
+   "replaced_by": "$1,249,125 (2026)",
+   "rule": "frc:rule:fha-forward-loan-limits-2026",
+   "keywords": [
+    "fha",
+    "conforming",
+    "ceiling",
+    "high-cost",
+    "loan limit",
+    "jumbo",
+    "max loan",
+    "maximum loan",
+    "lending limit",
+    "loan amount",
+    "hecm",
+    "county limit"
+   ],
+   "source": "https://www.hud.gov/news/hud-no-25-145",
+   "replacement_values": [
+    1249125
+   ]
+  },
+  {
+   "value": 806500,
+   "kind": "usd",
+   "meaning": "2025 conforming baseline (one unit)",
+   "valid_to": "2025-12-31",
+   "replaced_by": "$832,750 (2026, FHFA 2025-11-25)",
+   "rule": "frc:rule:fhfa-conforming-loan-limits-2026",
+   "keywords": [
+    "conforming",
+    "loan limit",
+    "fhfa",
+    "fannie",
+    "freddie",
+    "jumbo",
+    "baseline",
+    "max loan",
+    "maximum loan",
+    "lending limit",
+    "loan amount",
+    "hecm",
+    "county limit"
+   ],
+   "source": "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-values-for-2026",
+   "replacement_values": [
+    832750
+   ]
+  },
+  {
+   "value": 766550,
+   "kind": "usd",
+   "meaning": "2024 conforming baseline (one unit)",
+   "valid_to": "2024-12-31",
+   "replaced_by": "$832,750 (2026, FHFA 2025-11-25)",
+   "rule": "frc:rule:fhfa-conforming-loan-limits-2026",
+   "keywords": [
+    "conforming",
+    "loan limit",
+    "fhfa",
+    "fannie",
+    "freddie",
+    "jumbo",
+    "baseline",
+    "max loan",
+    "maximum loan",
+    "lending limit",
+    "loan amount",
+    "hecm",
+    "county limit"
+   ],
+   "source": "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-values-for-2026",
+   "replacement_values": [
+    832750
+   ]
+  },
+  {
+   "value": 726200,
+   "kind": "usd",
+   "meaning": "2023 conforming baseline; today only the FHA annual-MIP base-loan threshold (ML 2023-05)",
+   "valid_to": "2023-12-31",
+   "role_check": true,
+   "replaced_by": "2026 limits: FHA floor $541,287, conforming baseline $832,750; $726,200 remains valid only as the MIP threshold",
+   "rule": "frc:rule:hud-ml-2023-05-annual-mip",
+   "keywords": [
+    "loan limit",
+    "conforming",
+    "lending limit",
+    "max loan",
+    "maximum loan"
+   ],
+   "source": "https://www.hud.gov/sites/dfiles/OCHCO/documents/2023-05hsgml.pdf",
+   "replacement_values": [
+    541287,
+    832750
+   ]
+  },
+  {
+   "value": 0.85,
+   "kind": "pct",
+   "meaning": "FHA annual MIP before 2023-03-20 (>15y, <=$726,200, >95% LTV)",
+   "valid_to": "2023-03-19",
+   "replaced_by": "0.55% since ML 2023-05",
+   "rule": "frc:rule:hud-ml-2023-05-annual-mip",
+   "keywords": [
+    "mip",
+    "mortgage insurance",
+    "annual premium"
+   ],
+   "source": "https://www.hud.gov/sites/dfiles/OCHCO/documents/2023-05hsgml.pdf",
+   "replacement_values": [
+    0.55
+   ]
+  },
+  {
+   "value": 2.3,
+   "kind": "pct",
+   "meaning": "VA funding fee, first use, <5% down (2020-2023)",
+   "valid_to": "2023-04-06",
+   "replaced_by": "2.15% since 2023-04-07",
+   "rule": "frc:rule:va-funding-fee-2023-04-07",
+   "keywords": [
+    "funding fee",
+    "va loan",
+    "va "
+   ],
+   "source": "https://www.va.gov/housing-assistance/home-loans/funding-fee-and-closing-costs/",
+   "replacement_values": [
+    2.15
+   ]
+  },
+  {
+   "value": 541287,
+   "kind": "usd",
+   "meaning": "2026 FHA one-unit floor",
+   "valid_to": "2026-12-31",
+   "current": true,
+   "replaced_by": "the 2027 value (HUD publishes it in a Mortgagee Letter, usually in December)",
+   "rule": "frc:rule:fha-forward-loan-limits-2026",
+   "keywords": [
+    "fha",
+    "loan limit",
+    "floor",
+    "low-cost",
+    "max loan",
+    "maximum loan",
+    "lending limit",
+    "loan amount",
+    "hecm",
+    "county limit"
+   ],
+   "source": "https://www.hud.gov/news/hud-no-25-145"
+  },
+  {
+   "value": 1249125,
+   "kind": "usd",
+   "meaning": "2026 FHA / conforming one-unit ceiling",
+   "valid_to": "2026-12-31",
+   "current": true,
+   "replaced_by": "the 2027 value",
+   "rule": "frc:rule:fha-forward-loan-limits-2026",
+   "keywords": [
+    "fha",
+    "conforming",
+    "ceiling",
+    "high-cost",
+    "loan limit",
+    "jumbo",
+    "max loan",
+    "maximum loan",
+    "lending limit",
+    "loan amount",
+    "hecm",
+    "county limit"
+   ],
+   "source": "https://www.hud.gov/news/hud-no-25-145"
+  },
+  {
+   "value": 832750,
+   "kind": "usd",
+   "meaning": "2026 conforming baseline (one unit)",
+   "valid_to": "2026-12-31",
+   "current": true,
+   "replaced_by": "$855,400 (2027, Federal Housing Finance Agency, news release 2026-11-24)",
+   "rule": "frc:rule:fhfa-conforming-loan-limits-2026",
+   "keywords": [
+    "conforming",
+    "loan limit",
+    "fhfa",
+    "fannie",
+    "freddie",
+    "jumbo",
+    "baseline",
+    "max loan",
+    "maximum loan",
+    "lending limit",
+    "loan amount",
+    "hecm",
+    "county limit"
+   ],
+   "source": "https://www.fhfa.gov/news/news-release/fhfa-announces-conforming-loan-limit-values-for-2026",
+   "replacement_values": [
+    855400
+   ]
+  },
+  {
+   "value": 24500,
+   "kind": "usd",
+   "meaning": "2026 elective deferral limit for 401(k), 403(b), governmental 457 plans and the Thrift Savings Plan",
+   "valid_to": "2026-12-31",
+   "current": true,
+   "replaced_by": "$25,500 (2027, Internal Revenue Service, News Release IR-2026-136 (2026-11-12) and Notice 2026-66)",
+   "rule": "frc:rule:irs-retirement-plan-limits-2026",
+   "keywords": [
+    "401(k)",
+    "401k",
+    "403(b)",
+    "403b",
+    "elective deferral",
+    "deferral limit",
+    "contribution limit",
+    "thrift savings",
+    "457"
+   ],
+   "source": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+   "replacement_values": [
+    25500
+   ],
+   "from_expiring": true
+  },
+  {
+   "value": 11250,
+   "kind": "usd",
+   "meaning": "2026 higher catch-up contribution for employees aged 60, 61, 62 and 63 in those plans",
+   "valid_to": "2026-12-31",
+   "current": true,
+   "replaced_by": "$11,750 (2027, Internal Revenue Service, News Release IR-2026-136 (2026-11-12) and Notice 2026-66)",
+   "rule": "frc:rule:irs-retirement-plan-limits-2026",
+   "keywords": [
+    "catch-up",
+    "catch up",
+    "catchup"
+   ],
+   "source": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+   "replacement_values": [
+    11750
+   ],
+   "from_expiring": true
+  },
+  {
+   "value": 17000,
+   "kind": "usd",
+   "meaning": "2026 SIMPLE retirement account deferral limit (most SIMPLE plans)",
+   "valid_to": "2026-12-31",
+   "current": true,
+   "replaced_by": "$17,500 (2027, Internal Revenue Service, News Release IR-2026-136 (2026-11-12) and Notice 2026-66)",
+   "rule": "frc:rule:irs-retirement-plan-limits-2026",
+   "keywords": [
+    "simple ira",
+    "simple 401",
+    "simple plan",
+    "simple retirement"
+   ],
+   "source": "https://www.irs.gov/newsroom/401k-limit-increases-to-25500-for-2027-ira-limit-remains-7500",
+   "replacement_values": [
+    17500
+   ],
+   "from_expiring": true
+  },
+  {
+   "value": 32200,
+   "kind": "usd",
+   "meaning": "2026 standard deduction for married couples filing jointly",
+   "valid_to": "2026-12-31",
+   "current": true,
+   "replaced_by": "$33,200 (2027, IRS IR-2026-133 / Rev. Proc. 2026-35)",
+   "rule": "frc:rule:irs-inflation-adjustments-2026",
+   "keywords": [
+    "standard deduction"
+   ],
+   "source": "https://content.govdelivery.com/accounts/USIRS/bulletins/431cc7e",
+   "replacement_values": [
+    33200
+   ],
+   "from_expiring": true
+  },
+  {
+   "value": 24150,
+   "kind": "usd",
+   "meaning": "2026 standard deduction for heads of household",
+   "valid_to": "2026-12-31",
+   "current": true,
+   "replaced_by": "$24,925 (2027, IRS IR-2026-133 / Rev. Proc. 2026-35)",
+   "rule": "frc:rule:irs-inflation-adjustments-2026",
+   "keywords": [
+    "standard deduction"
+   ],
+   "source": "https://content.govdelivery.com/accounts/USIRS/bulletins/431cc7e",
+   "replacement_values": [
+    24925
+   ],
+   "from_expiring": true
+  },
+  {
+   "value": 16100,
+   "kind": "usd",
+   "meaning": "2026 standard deduction for single taxpayers and married individuals filing separately",
+   "valid_to": "2026-12-31",
+   "current": true,
+   "replaced_by": "$16,600 (2027, IRS IR-2026-133 / Rev. Proc. 2026-35)",
+   "rule": "frc:rule:irs-inflation-adjustments-2026",
+   "keywords": [
+    "standard deduction"
+   ],
+   "source": "https://content.govdelivery.com/accounts/USIRS/bulletins/431cc7e",
+   "replacement_values": [
+    16600
+   ],
+   "from_expiring": true
+  },
+  {
+   "value": 19000,
+   "kind": "usd",
+   "meaning": "2026 annual exclusion for gifts",
+   "valid_to": "2026-12-31",
+   "current": true,
+   "replaced_by": "$20,000 (2027, IRS IR-2026-133 / Rev. Proc. 2026-35)",
+   "rule": "frc:rule:irs-inflation-adjustments-2026",
+   "keywords": [
+    "gift",
+    "annual exclusion"
+   ],
+   "source": "https://content.govdelivery.com/accounts/USIRS/bulletins/431cc7e",
+   "replacement_values": [
+    20000
+   ],
+   "from_expiring": true
+  },
+  {
+   "value": 65160,
+   "kind": "usd",
+   "meaning": "2026 retirement earnings test exempt amount in the year an individual reaches full retirement age",
+   "valid_to": "2026-12-31",
+   "current": true,
+   "replaced_by": "$67,920 (2027, SSA 2027 COLA fact sheet)",
+   "rule": "frc:rule:ssa-cola-and-wage-base-2026",
+   "keywords": [
+    "earnings test",
+    "earnings limit",
+    "retirement earnings",
+    "exempt amount",
+    "social security"
+   ],
+   "source": "https://www.ssa.gov/news/en/cola/factsheets/2027.html",
+   "replacement_values": [
+    67920
+   ],
+   "from_expiring": true
+  },
+  {
+   "value": 24480,
+   "kind": "usd",
+   "meaning": "2026 retirement earnings test exempt amount for beneficiaries under full retirement age all year",
+   "valid_to": "2026-12-31",
+   "current": true,
+   "replaced_by": "$25,560 (2027, SSA 2027 COLA fact sheet)",
+   "rule": "frc:rule:ssa-cola-and-wage-base-2026",
+   "keywords": [
+    "earnings test",
+    "earnings limit",
+    "retirement earnings",
+    "exempt amount",
+    "social security"
+   ],
+   "source": "https://www.ssa.gov/news/en/cola/factsheets/2027.html",
+   "replacement_values": [
+    25560
+   ],
+   "from_expiring": true
+  },
+  {
+   "value": 184500,
+   "kind": "usd",
+   "meaning": "2026 maximum amount of earnings subject to the Social Security (OASDI) tax (taxable maximum)",
+   "valid_to": "2026-12-31",
+   "current": true,
+   "replaced_by": "$192,300 (2027, SSA 2027 COLA fact sheet)",
+   "rule": "frc:rule:ssa-cola-and-wage-base-2026",
+   "keywords": [
+    "social security",
+    "wage base",
+    "taxable maximum",
+    "oasdi",
+    "fica"
+   ],
+   "source": "https://www.ssa.gov/news/en/cola/factsheets/2027.html",
+   "replacement_values": [
+    192300
+   ],
+   "from_expiring": true
+  }
+ ]
+}

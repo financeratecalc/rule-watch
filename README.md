@@ -1,0 +1,50 @@
+# FRC Rule Watch
+
+**For 1 January 2027.** From version 0.2.0 the table also holds ten retirement, tax and Social Security amounts that are replaced on 1 January 2027 (401(k) deferral and the age 60 to 63 catch-up, SIMPLE deferral, the three standard deductions, the gift exclusion, the Social Security taxable maximum and both earnings-test amounts). Until 31 December the check reports each use as `expiring`, with the amount that replaces it and the agency's document; from 1 January it reports a use presented as current as an error. Numbers written `24500`, `24,500` or `24_500` are all read. The list of what expires, as data: [expiring.json](https://financeratecalc.com/rules/expiring.json).
+
+
+Dependabot for dated US rule amounts. Every year the 401(k), standard deduction, Social Security, FHA and conforming amounts change on 1 January; FHA MIP and the VA funding fee change when HUD and VA say so. Code and content that hard-code those numbers keep serving last year's value, silently. Rule Watch finds them.
+
+```yaml
+# .github/workflows/rule-watch.yml
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 6 * * 1"   # weekly, so a value that expires is caught even without a commit
+jobs:
+  rule-watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: financeratecalc/rule-watch@v0.2.1
+        with:
+          fail-on: stale        # or: expiring, never
+```
+
+What it reports, per line, as a GitHub annotation:
+
+| class | meaning | effect |
+|---|---|---|
+| `presented_as_current` | a value past its validity date used or described as current (including a value labelled with the wrong year) | error, fails the check |
+| `role_misuse` | $726,200 used as a loan limit; it is the FHA annual-MIP base-loan threshold | error |
+| `expiring` | a current value that expires within `warn-days` (default 75) | warning |
+| `dated_correct`, `changelog`, `test_or_mock`, `unresolved` | historical, already updated beside it, test data, or no signal | notice or ignored |
+
+Each finding names the value, what it was, the date it stopped being valid, its replacement, and the official source. The table is [`constants.json`](constants.json), derived from FinanceRateCalc's dated rule files (https://financeratecalc.com/rules/index.json), with every correction logged at https://financeratecalc.com/corrections.html.
+
+**Which table.** By default the check uses the table shipped with the version you pinned: nothing outside your runner can change its result, and it learns new amounts only when you move to a newer version. With `constants: live` it reads today's table from `financeratecalc.com/rulecheck/constants.json` at each run, so an amount announced by an agency is known to your CI without a version change; if the address cannot be reached it uses the shipped table and says so. That request names Rule Watch and its version (`rule-watch/0.2.1`) and carries nothing about your repository; we keep a count of requests per day and per version and no more, and publish it with our other usage counts.
+
+Ignore a line with `rulecheck:ignore`; ignore a file with `rulecheck:ignore-file` in its first 40 lines.
+
+**Tested on public code (2026-10-18):** 90 files in 53 public repositories that carry superseded mortgage constants. Rule Watch flagged 373 stale uses in 41 files across 29 repositories (one live calculator alone carries a county table of 2025 limits); it caught all 19 cases our earlier scanner had marked as presented-as-current, and found more that the scanner had missed, mostly values labelled with the wrong year (a 2024 FHA floor written as "2025"). Run on our own site, its first catch was three of our own pages (seven stale sentences) (corrections log, 18 October 2026).
+
+Limits: deterministic patterns, no model; it reads the five lines around a match, so a value far from any keyword is not judged. It covers national values, not county tables. It is not legal or underwriting advice.
+
+Licence: MIT (code), CC BY 4.0 (table). See [LICENSE](LICENSE).
+
+**Where the table comes from.** `constants.json` is generated in the FinanceRateCalc site repository (`scripts/build_rulecheck_constants.py`) from the dated rule files, and copied here for each release. Corrections go to the site's corrections log first.
+
+**Free, and what may cost money later.** This action and the table shipped with each version are free and stay free. From 2 January 2027 a yearly subscription is planned for teams that want the live table, the sentence check as a CI step and a kept record of each check; nothing is charged before that date, and the plan is described at https://financeratecalc.com/pricing.html#rule-watch-plan. It is not sold to lenders or their vendors.
+
+Run the tests: `python3 tests/test_rulecheck.py` (standard library only).
