@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: financeratecalc/rule-watch@v0.4.0
+      - uses: financeratecalc/rule-watch@v0.4.1
         with:
           fail-on: stale        # or: expiring, never
 ```
